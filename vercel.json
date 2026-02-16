@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "webapp",
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/webapp/index.html" }
+  ]
+}
