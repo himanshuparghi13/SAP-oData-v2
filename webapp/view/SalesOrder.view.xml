@@ -1,0 +1,199 @@
+<mvc:View
+    controllerName="sales.controller.SalesOrder"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <Table
+                id="salesTable"
+                headerText="Sales Orders"
+                mode="SingleSelectMaster"
+                items="{path: 'local>/A_SalesOrder'}"
+                selectionChange="onSelectOrder"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <ToolbarSpacer />
+                            <Button
+                                text="Toggle Edit"
+                                press="onToggleEdit"
+                            />
+                            <SearchField
+                                id="searchField"
+                                width="20%"
+                                placeholder="{Enter Sales Org.. }"
+                                search=".onSearch"
+                            />
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <header>
+                            <Button
+                                text="Sales Order"
+                                type="Transparent"
+                                press="onColumnSort"
+                            />
+                        </header>
+                    </Column>
+
+                    <Column>
+                        <header>
+                            <Button
+                                text="Sales Order Type"
+                                type="Transparent"
+                                press="onColumnSort"
+                            />
+                        </header>
+                    </Column>
+
+                    <Column>
+                        <header>
+                            <Button
+                                text="Customer"
+                                type="Transparent"
+                                press="onColumnSort"
+                            />
+                        </header>
+                    </Column>
+
+                    <Column>
+                        <header>
+                            <Button
+                                text="Sales Org"
+                                type="Transparent"
+                                press="onColumnSort"
+                            />
+                        </header>
+                    </Column>
+
+                    <Column>
+                        <header>
+                            <Button
+                                text="Net Amount"
+                                type="Transparent"
+                                press="onColumnSort"
+                            />
+                        </header>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <!-- Sales Order -->
+                            <HBox width="100%">
+                                <Text
+                                    text="{local>SalesOrder}"
+                                    visible="{= !${ui>/isEdit} }"
+                                    width="100%"
+                                />
+
+                                <Input
+                                    value="{local>SalesOrder}"
+                                    visible="{= ${ui>/isEdit} }"
+                                    width="100%"
+                                />
+                            </HBox>
+
+                            <HBox width="100%">
+                                <Text
+                                    text="{local>SalesOrderType}"
+                                    visible="{= !${ui>/isEdit} }"
+                                    width="100%"
+                                />
+
+                                <Input
+                                    value="{local>SalesOrderType}"
+                                    visible="{= ${ui>/isEdit} }"
+                                    width="100%"
+                                />
+                            </HBox>
+
+                            <HBox width="100%">
+                                <Text
+                                    text="{local>SoldToParty}"
+                                    visible="{= !${ui>/isEdit} }"
+                                    width="100%"
+                                />
+
+                                <Input
+                                    value="{local>SoldToParty}"
+                                    visible="{= ${ui>/isEdit} }"
+                                    width="100%"
+                                />
+                            </HBox>
+
+                            <HBox width="100%">
+                                <Text
+                                    text="{local>SalesOrganization}"
+                                    visible="{= !${ui>/isEdit} }"
+                                    width="100%"
+                                />
+
+                                <Input
+                                    value="{local>SalesOrganization}"
+                                    visible="{= ${ui>/isEdit} }"
+                                    width="100%"
+                                />
+                            </HBox>
+
+                            <!-- Net Amount -->
+                            <HBox width="100%">
+                                <Text
+                                    text="{local>TotalNetAmount}"
+                                    visible="{= !${ui>/isEdit} }"
+                                    width="100%"
+                                />
+
+                                <Input
+                                    value="{local>TotalNetAmount}"
+                                    visible="{= ${ui>/isEdit} }"
+                                    width="100%"
+                                />
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <Table
+                id="itemsTable"
+                headerText="Sales Order Items"
+                items="{itemsModel>/}"
+            >
+                <columns>
+                    <Column>
+                        <Text text="Item" />
+                    </Column>
+                    <Column>
+                        <Text text="Material" />
+                    </Column>
+                    <Column>
+                        <Text text="Material group" />
+                    </Column>
+                    <Column>
+                        <Text text="Cost Amount" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{itemsModel>SalesOrderItem}" />
+                            <Text text="{itemsModel>Material}" />
+                            <Text text="{itemsModel>MaterialGroup}" />
+                            <Text text="{itemsModel>CostAmount}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
