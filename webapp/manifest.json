@@ -17,7 +17,7 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/sap/opu/odata/sap/API_SALES_ORDER_SRV/",
+        "uri": "https://my420128-api.s4hana.cloud.sap/sap/opu/odata/sap/API_SALES_ORDER_SRV/",
         "type": "OData",
         "settings": {
           "annotations": [],
